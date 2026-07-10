@@ -105,7 +105,7 @@ NEURALIS-2026/
 ## 1. Clone the Repository
 
 ```bash
-git clone 
+git clone https://github.com/ayushkkumar1/TechFest-Application.git
 ```
 
 ## 2. Navigate into Project
