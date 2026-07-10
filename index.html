@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEURALIS 2026 | Techfest</title>
+  <meta name="description" content="Explore Neuralis 2026: The Cyber-Physical Nexus. Experience immersive 3D scroll animations, interactive arenas, hackathons, and robotic systems.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- Three.js Canvas -->
+  <canvas id="webgl-canvas"></canvas>
+
+  <!-- High-tech Grid Background Overlay -->
+  <div class="cyber-grid"></div>
+  <div class="cyber-scanlines"></div>
+
+  <!-- Custom Cursor Elements -->
+  <div class="custom-cursor" id="custom-cursor"></div>
+  <div class="custom-cursor-dot" id="custom-cursor-dot"></div>
+
+  <!-- Audio elements will be handled dynamically in JS via AudioContext/Oscillator or static assets -->
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="logo">
+      <span class="logo-accent">//</span> NEURALIS<span>2026</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#hero" class="nav-link active" data-sec="hero">CORE</a>
+      <a href="#tracks" class="nav-link" data-sec="tracks">TRACKS</a>
+      <a href="#events" class="nav-link" data-sec="events">EVENTS</a>
+      <a href="#timeline" class="nav-link" data-sec="timeline">TIMELINE</a>
+      <a href="#register" class="nav-link" data-sec="register">SECURE_NODE</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="audio-btn" id="audio-toggle" title="Toggle System Audio">
+        <span class="audio-icon">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </span>
+        <span class="audio-text">MUTE_SYSTEM</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Left Sidebar Status Widget -->
+  <div class="sidebar-widget left">
+    <div class="widget-item">
+      <span class="label">NODE_STATUS</span>
+      <span class="val green-glow">ONLINE</span>
+    </div>
+    <div class="widget-item">
+      <span class="label">COORDINATES</span>
+      <span class="val" id="coord-val">X: 0.00 / Y: 0.00</span>
+    </div>
+    <div class="widget-item">
+      <span class="label">FPS</span>
+      <span class="val" id="fps-val">--</span>
+    </div>
+  </div>
+
+  <!-- Right Sidebar Navigation / Detail Widget -->
+  <div class="sidebar-widget right">
+    <div class="active-track-panel" id="active-track-info" style="display: none;">
+      <div class="track-header">
+        <span class="accent-dot"></span>
+        <span class="track-title" id="track-info-title">TRACK_NAME</span>
+      </div>
+      <p class="track-desc" id="track-info-desc">Track description here...</p>
+    </div>
+    <div class="scroll-indicator">
+      <span class="scroll-fill"></span>
+    </div>
+  </div>
+
+  <!-- Main Scrollable Content Overlay -->
+  <main class="content-container">
+    
+    <!-- Hero Section -->
+    <section id="hero" class="section">
+      <div class="hero-content">
+        <div class="cyber-badge">SYSTEM INITIALIZATION ACTIVE</div>
+        <h1 class="hero-title">
+          THE CYBER-<br>
+          PHYSICAL<br>
+          <span class="neon-text-cyan">NEXUS</span>
+        </h1>
+        <p class="hero-tagline">
+          Where organic intellect meets kinetic automation. Welcome to the neural epoch.
+        </p>
+        <div class="hero-actions">
+          <a href="#tracks" class="btn btn-primary btn-glow">INITIALIZE_SCAN</a>
+          <a href="#register" class="btn btn-secondary">SECURE_PASS</a>
+        </div>
+      </div>
+      <div class="hero-scroll-prompt">
+        <span class="arrow-down">↓</span>
+        <span>SCROLL TO MERGE</span>
+      </div>
+    </section>
+
+    <!-- Tracks/Themes Section -->
+    <section id="tracks" class="section">
+      <div class="section-container">
+        <div class="section-header">
+          <div class="section-num">01 //</div>
+          <h2 class="section-title">THEMATIC_VECTORS</h2>
+          <p class="section-desc">Move your cursor to warp the dimensional particle core. Hover over vectors to load detailed matrix arrays.</p>
+        </div>
+        <div class="tracks-grid" id="tracks-container">
+          <!-- Dynamic loaded or hardcoded for SEO -->
+          <div class="track-card" data-track="ai" style="--track-color: #00f0ff;">
+            <div class="track-card-border"></div>
+            <div class="track-card-bg"></div>
+            <div class="track-card-content">
+              <span class="track-num">[ 01 ]</span>
+              <h3>Artificial Intelligence</h3>
+              <p>Unlocking Artificial Consciousness</p>
+              <div class="track-tags">
+                <span>Neural Net</span>
+                <span>GenAI</span>
+                <span>RL</span>
+              </div>
+            </div>
+          </div>
+          <div class="track-card" data-track="robotics" style="--track-color: #bd00ff;">
+            <div class="track-card-border"></div>
+            <div class="track-card-bg"></div>
+            <div class="track-card-content">
+              <span class="track-num">[ 02 ]</span>
+              <h3>Robotics & Cybernetics</h3>
+              <p>Forging the Physical-Digital Bridge</p>
+              <div class="track-tags">
+                <span>Drones</span>
+                <span>Kinematics</span>
+                <span>Haptic</span>
+              </div>
+            </div>
+          </div>
+          <div class="track-card" data-track="cybersec" style="--track-color: #ff007a;">
+            <div class="track-card-border"></div>
+            <div class="track-card-bg"></div>
+            <div class="track-card-content">
+              <span class="track-num">[ 03 ]</span>
+              <h3>Cyber Security</h3>
+              <p>Securing the Decentralized Frontier</p>
+              <div class="track-tags">
+                <span>Quantum Crypt</span>
+                <span>Zero Trust</span>
+                <span>Adversarial</span>
+              </div>
+            </div>
+          </div>
+          <div class="track-card" data-track="biotech" style="--track-color: #39ff14;">
+            <div class="track-card-border"></div>
+            <div class="track-card-bg"></div>
+            <div class="track-card-content">
+              <span class="track-num">[ 04 ]</span>
+              <h3>Bio-Digital Eng</h3>
+              <p>Reprogramming Organic Systems</p>
+              <div class="track-tags">
+                <span>DNA Computing</span>
+                <span>BCI</span>
+                <span>Bioinfo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Events Section -->
+    <section id="events" class="section">
+      <div class="section-container">
+        <div class="section-header">
+          <div class="section-num">02 //</div>
+          <h2 class="section-title">ACTIVE_CHALLENGES</h2>
+          <p class="section-desc">Compete across elite disciplines. Deploy your cognitive assets in high-fidelity arenas.</p>
+        </div>
+        <div class="events-view">
+          <div class="events-list" id="events-list-container">
+            <!-- Populated dynamically from data.js -->
+          </div>
+          <div class="event-detail-display" id="event-display-card">
+            <div class="detail-border"></div>
+            <div class="detail-glow" id="detail-glow-layer"></div>
+            <div class="detail-inner" id="event-detail-content">
+              <!-- Selected Event details loaded here dynamically -->
+              <div class="select-prompt">
+                <div class="radar-scan"></div>
+                <p>SELECT A CHALLENGE TO COMPILE INTEL...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="timeline" class="section">
+      <div class="section-container">
+        <div class="section-header">
+          <div class="section-num">03 //</div>
+          <h2 class="section-title">CHRONOLOGY_MATRIX</h2>
+          <p class="section-desc">Track real-time network milestones. Ensure execution synchronization.</p>
+        </div>
+        <div class="timeline-wrapper">
+          <div class="timeline-line">
+            <div class="timeline-progress"></div>
+          </div>
+          <div class="timeline-items" id="timeline-container">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Registration/Join Section -->
+    <section id="register" class="section">
+      <div class="section-container">
+        <div class="register-layout">
+          <div class="register-info">
+            <div class="section-header">
+              <div class="section-num">04 //</div>
+              <h2 class="section-title">ESTABLISH_LINK</h2>
+              <p class="section-desc">Authorize your credential token for access to the physical-digital arenas of Neuralis 2026.</p>
+            </div>
+            <div class="system-stats-panel">
+              <div class="stat-line">
+                <span class="stat-lbl">ALLOCATED_SEATS:</span>
+                <span class="stat-val">84.2% [CAP_NEAR]</span>
+              </div>
+              <div class="stat-line">
+                <span class="stat-lbl">NET_STABILITY:</span>
+                <span class="stat-val">99.98% [SOLID]</span>
+              </div>
+              <div class="stat-line">
+                <span class="stat-lbl">DECENTRALIZED_KEYS:</span>
+                <span class="stat-val" id="key-count">1024 / 1024</span>
+              </div>
+            </div>
+          </div>
+          <div class="register-form-container">
+            <div class="glass-form-border"></div>
+            <form id="registration-form" class="glass-form">
+              <h3 class="form-title">NODE_REGISTRATION</h3>
+              <div class="form-group">
+                <label for="reg-name">OPERATOR_NAME</label>
+                <div class="input-wrapper">
+                  <span class="input-icon">></span>
+                  <input type="text" id="reg-name" required placeholder="e.g., Jane Doe">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="reg-email">COMMUNICATION_BANDWIDTH (EMAIL)</label>
+                <div class="input-wrapper">
+                  <span class="input-icon">@</span>
+                  <input type="email" id="reg-email" required placeholder="jane@nexus.net">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="reg-role">DISCIPLINE_ALIGNMENT</label>
+                <div class="input-wrapper">
+                  <select id="reg-role" required>
+                    <option value="" disabled selected>Select vector...</option>
+                    <option value="ai">AI Developer / Architect</option>
+                    <option value="robotics">Robotics Engineer / Kinetic Hobbyist</option>
+                    <option value="cybersec">Security Operator / Penetration Tester</option>
+                    <option value="biotech">Bio-informatics Scientist</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group check-group">
+                <input type="checkbox" id="reg-terms" required>
+                <label for="reg-terms">I agree to synchronize digital credentials with neural standards.</label>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block btn-glow">INITIALIZE_LINK_SYNC</button>
+              <div id="form-feedback" class="form-feedback"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
